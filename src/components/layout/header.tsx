@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Проекты", href: "/projects" },
+  { name: "Блог", href: "/blog" },
   { name: "Обо мне", href: "/about" },
   { name: "Контакты", href: "/contact" },
 ];

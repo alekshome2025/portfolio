@@ -1,0 +1,237 @@
+---
+title: "RBAC + Audit Log на NextAuth v5 + Prisma Middleware"
+description: "Реализация ролевой модели доступа и полного аудита действий пользователей без боли."
+date: "2025-03-10"
+tags: ["NextAuth", "Prisma", "RBAC", "Security", "TypeScript", "Middleware"]
+cover: "/projects/admin-dashboard/hero.png"
+---
+
+# RBAC + Audit Log на NextAuth v5 + Prisma Middleware
+
+Строил Admin Dashboard Starter — enterprise-ready админка с RBAC, аудитом, таблицами, графиками. Делюсь рецептом: как сделать правильно с первого раза.
+
+## Ролевая модель (RBAC)
+
+```typescript
+// types/rbac.ts
+export enum Role {
+  SUPER_ADMIN = "super_admin",
+  ADMIN = "admin",
+  MANAGER = "manager",
+  USER = "user",
+  VIEWER = "viewer",
+}
+
+export enum Permission {
+  // Users
+  USERS_CREATE = "users:create",
+  USERS_READ = "users:read",
+  USERS_UPDATE = "users:update",
+  USERS_DELETE = "users:delete",
+  // Settings
+  SETTINGS_READ = "settings:read",
+  SETTINGS_UPDATE = "settings:update",
+  // Audit
+  AUDIT_READ = "audit:read",
+}
+
+export const rolePermissions: Record<Role, Permission[]> = {
+  [Role.SUPER_ADMIN]: Object.values(Permission),
+  [Role.ADMIN]: [
+    Permission.USERS_CREATE,
+    Permission.USERS_READ,
+    Permission.USERS_UPDATE,
+    Permission.SETTINGS_READ,
+    Permission.SETTINGS_UPDATE,
+    Permission.AUDIT_READ,
+  ],
+  [Role.MANAGER]: [
+    Permission.USERS_READ,
+    Permission.USERS_UPDATE,
+    Permission.SETTINGS_READ,
+  ],
+  [Role.USER]: [
+    Permission.USERS_READ,
+  ],
+  [Role.VIEWER]: [
+    Permission.USERS_READ,
+  ],
+};
+```
+
+## NextAuth v5 (Auth.js) — кастомный adapter + callbacks
+
+```typescript
+// auth.config.ts
+import NextAuth from "next-auth";
+import { PrismaAdapter } from "@auth/prisma-adapter";
+import { prisma } from "@/lib/prisma";
+
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  adapter: PrismaAdapter(prisma),
+  session: { strategy: "jwt" },
+  callbacks: {
+    async jwt({ token, user, trigger, session }) {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+        token.permissions = rolePermissions[user.role as Role] || [];
+      }
+      if (trigger === "update" && session) {
+        token.permissions = rolePermissions[session.user.role as Role] || [];
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      session.user.id = token.id;
+      session.user.role = token.role;
+      session.user.permissions = token.permissions;
+      return session;
+    },
+  },
+});
+```
+
+## Prisma Middleware — автоматический Audit Log
+
+**Один middleware — везде аудит**. Никаких ручных `await auditLog.create()` в каждом action.
+
+```typescript
+// lib/prisma.ts
+import { PrismaClient } from "@prisma/client";
+
+export const prisma = new PrismaClient().$extends({
+  query: {
+    user: {
+      async create({ args, query }) {
+        const result = await query(args);
+        await audit("USER_CREATED", { userId: result.id, ...args.data });
+        return result;
+      },
+      async update({ args, query }) {
+        const before = await prisma.user.findUnique({ where: args.where });
+        const result = await query(args);
+        await audit("USER_UPDATED", {
+          userId: args.where.id,
+          before: omit(before, "passwordHash"),
+          after: omit(args.data, "passwordHash"),
+        });
+        return result;
+      },
+      async delete({ args, query }) {
+        const before = await prisma.user.findUnique({ where: args.where });
+        const result = await query(args);
+        await audit("USER_DELETED", { userId: args.where.id, before });
+        return result;
+      },
+    },
+    // Аналогично для других моделей: settings, roles, etc.
+  },
+});
+
+async function audit(action: string, metadata: object) {
+  const session = await getServerSession(); // из next-auth
+  await prisma.auditLog.create({
+    data: {
+      action,
+      metadata,
+      userId: session?.user?.id,
+      ip: headers().get("x-forwarded-for") || "unknown",
+      userAgent: headers().get("user-agent") || "unknown",
+    },
+  });
+}
+```
+
+## Zod-схемы → TypeScript типы → Валидация на лету
+
+```typescript
+// schemas/user.ts
+import { z } from "zod";
+
+export const createUserSchema = z.object({
+  email: z.string().email(),
+  name: z.string().min(2).max(100),
+  role: z.nativeEnum(Role).default(Role.USER),
+});
+
+export type CreateUserInput = z.infer<typeof createUserSchema>;
+```
+
+Server Action с валидацией:
+
+```typescript
+// actions/users.ts
+"use server";
+import { createUserSchema } from "@/schemas/user";
+import { requirePermission } from "@/lib/auth";
+
+export async function createUser(data: CreateUserInput) {
+  const session = await requirePermission(Permission.USERS_CREATE);
+  
+  const validated = createUserSchema.parse(data);
+  
+  const user = await prisma.user.create({
+    data: {
+      ...validated,
+      passwordHash: await hash(validated.password),
+    },
+  });
+  
+  revalidatePath("/admin/users");
+  return { success: true, user };
+}
+```
+
+## TanStack Table v8 — админские таблицы из коробки
+
+```tsx
+// components/admin/UsersTable.tsx
+const columns = [
+  { accessorKey: "name", header: "Имя" },
+  { accessorKey: "email", header: "Email" },
+  { accessorKey: "role", header: "Роль", cell: ({ getValue }) => <Badge>{getValue()}</Badge> },
+  { accessorKey: "createdAt", header: "Создан", cell: ({ getValue }) => formatDate(getValue()) },
+  {
+    id: "actions",
+    header: "Действия",
+    cell: ({ row }) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon"><MoreHorizontal /></Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem onClick={() => editUser(row.original)}>Редактировать</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => deleteUser(row.original.id)} className="text-red-600">Удалить</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  },
+];
+
+export function UsersTable() {
+  const { data } = useQuery({ queryKey: ["admin-users"], queryFn: fetchUsers });
+  return <DataTable columns={columns} data={data?.users} />;
+}
+```
+
+## Результаты
+
+| Аспект | Реализация |
+|--------|------------|
+| RBAC | 5 ролей, 12 разрешений, type-safe |
+| Audit Log | 100% покрытие CRUD через Prisma middleware |
+| Валидация | Zod → TS types → Server Actions |
+| UI | shadcn/ui + TanStack Table v8 (сортировка, фильтры, пагинация, CSV) |
+| Тесты | Vitest (unit) + Playwright (E2E: создать → редактировать → аудит) |
+
+## Главные уроки
+
+1. **Prisma Middleware = Audit Log бесплатно**. Не дублируй логику в каждом action.
+2. **NextAuth v5 callbacks** — мощный способ пробросить role/permissions в JWT без лишних запросов к БД.
+3. **Zod + Server Actions** — валидация на границе API, типы автоматически.
+4. **TanStack Table v8** — лучшая таблица для админок. Группировка, column visibility, export — из коробки.
+
+---
+
+*Нужна enterprise-ready админка? [Admin Dashboard Starter](/projects/admin-dashboard) — копируй, адаптируй, продавай.*

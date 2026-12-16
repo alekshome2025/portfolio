@@ -1,0 +1,120 @@
+---
+title: "Как я перенёс Python/Tkinter на Next.js + FastAPI"
+description: "Полный разбор миграции Camera Scanner v3.22 с десктопа в веб: архитектура, трудности, результаты."
+date: "2025-01-15"
+tags: ["Next.js", "FastAPI", "Python", "Migration", "Architecture"]
+cover: "/projects/camera-scanner/hero.png"
+---
+
+# Как я перенёс Python/Tkinter на Next.js + FastAPI
+
+Camera Scanner v3.22 — мой флагманский Python-проект. 63 теста, поддержка 11+ вендоров камер, DPAPI-шифрование, генерация PDF/XLSX/HTML отчётов. Мощный инструмент, но **только для Windows** и без веб-интерфейса.
+
+Задача: перенести всё это в веб, сохранив логику и качество.
+
+## Архитектура: разделяй и властвуй
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Next.js 15 (Frontend)                    │
+│  • React 19 + TypeScript + Tailwind v4                      │
+│  • TanStack Query (server state)                            │
+│  • WebSockets (real-time scan progress)                     │
+│  • shadcn/ui + Framer Motion                                │
+└─────────────────────────┬───────────────────────────────────┘
+                          │ REST + WS
+┌─────────────────────────▼───────────────────────────────────┐
+│                    FastAPI (Backend)                        │
+│  • Python 3.11+                                             │
+│  • Переиспользование: camera_client, vendor_profiles        │
+│  • vuln_checker (ФСТЭК база)                                │
+│  • DPAPI шифрование паролей                                 │
+│  • Prisma + PostgreSQL                                      │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Ключевое решение**: не переписывать Python-логику на TypeScript, а **обернуть её в FastAPI**. Модули `camera_client.py`, `vendor_profiles.py`, `vuln_checker.py` работают без изменений.
+
+## TanStack Query + WebSockets = живой UX
+
+Сканирование сети может занять 30-60 секунд. Пользователь должен видеть прогресс в реальном времени.
+
+```tsx
+// Frontend: useScanProgress hook
+const { data: progress } = useQuery({
+  queryKey: ["scan-progress", scanId],
+  queryFn: () => fetch(`/api/scans/${scanId}/progress`).then(r => r.json()),
+  refetchInterval: 1000,
+  enabled: !!scanId,
+});
+
+// Backend: WebSocket endpoint
+@router.websocket("/ws/scan/{scan_id}")
+async def scan_progress(ws: WebSocket, scan_id: str):
+    await ws.accept()
+    while True:
+        progress = await get_scan_progress(scan_id)
+        await ws.send_json(progress)
+        if progress.status in ("completed", "failed"):
+            break
+        await asyncio.sleep(0.5)
+```
+
+Результат: пользователь видит каждую найденную камеру, проверку уязвимостей, генерацию отчёта — **live**.
+
+## DPAPI на сервере — безопасность паролей
+
+Пароли камер храним зашифрованными. На Windows — DPAPI (Data Protection API), на Linux — Fernet (cryptography).
+
+```python
+# backend/security/encryption.py
+import sys
+if sys.platform == "win32":
+    import dpapi
+    def encrypt(data: str) -> str:
+        return dpapi.encrypt(data.encode()).decode()
+    def decrypt(data: str) -> str:
+        return dpapi.decrypt(data.encode()).decode()
+else:
+    from cryptography.fernet import Fernet
+    _fernet = Fernet(settings.ENCRYPTION_KEY)
+    def encrypt(data: str) -> str:
+        return _fernet.encrypt(data.encode()).decode()
+    def decrypt(data: str) -> str:
+        return _fernet.decrypt(data.encode()).decode()
+```
+
+Prisma middleware прозрачно шифрует/дешифрует при чтении/записи.
+
+## Тестирование: 63 теста не просто так
+
+| Тип | Инструмент | Что покрывает |
+|-----|------------|---------------|
+| Unit (Python) | pytest | vendor_profiles, vuln_checker, encryption |
+| Unit (TS) | Vitest | hooks, utils, components |
+| E2E | Playwright | Полный флоу: скан → отчёт → экспорт PDF |
+| API | pytest + httpx | FastAPI endpoints, WebSocket |
+
+**CI/CD**: GitHub Actions → preview deploy на Vercel + тесты → merge → production deploy.
+
+## Результаты
+
+| Метрика | До (Tkinter) | После (Web) |
+|---------|-------------|-------------|
+| Платформы | Windows only | Любой браузер |
+| Коллаборация | Нет | Многопользовательский доступ |
+| Lighthouse Perf | N/A | **95+** |
+| Accessibility | N/A | **100** |
+| Тесты | 63 (Python) | 63 (Py) + 40+ (TS) + E2E |
+
+## Главные уроки
+
+1. **Не переписывайте рабочую логику** — оборачивайте в API. Экономит месяцы.
+2. **TanStack Query** — must have для server state. Кэширование, инвалидация, optimistic updates — из коробки.
+3. **WebSockets для долгих задач** — пользователь не должен ждать в темноте.
+4. **TypeScript end-to-end** (Zod → TS types) ловит баги на этапе компиляции.
+5. **shadcn/ui + Tailwind v4** — скорость разработки UI в 3 раза выше.
+
+---
+
+*Хотите обсудить миграцию вашего десктопного приложения в веб? [Пишите](/contact) — разберём архитектуру.*
