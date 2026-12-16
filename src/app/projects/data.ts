@@ -1,0 +1,200 @@
+export interface Project {
+  slug: string;
+  title: string;
+  shortDesc: string;
+  description: string;
+  longDescription: string;
+  tags: string[];
+  metrics: { label: string; value: string }[];
+  github: string;
+  demo: string | null;
+  featured: boolean;
+  year: number;
+  role: string;
+  team: string;
+}
+
+export const allProjects: Project[] = [
+  {
+    slug: "camera-scanner",
+    title: "Camera Scanner Dashboard",
+    shortDesc: "Full-stack IoT дашборд для сканирования сети камер",
+    description: "Перенос Python десктопного приложения (Camera Scanner v3.22) в веб. Сканирование сети, обнаружение 11+ вендоров камер, проверка уязвимостей по базе ФСТЭК, генерация HTML/PDF/XLSX отчётов, сбор доказательств.",
+    longDescription: `
+      ## Проблема
+      Оригинальное приложение Camera Scanner v3.22 было написано на Python/Tkinter — мощный инструмент для аудита камер видеонаблюдения, но только для Windows и без веб-интерфейса.
+
+      ## Решение
+      Полный перенос на стек Next.js 15 + FastAPI (Python) + PostgreSQL:
+      - Бэкенд: FastAPI с переиспользованием существующих модулей (camera_client, vendor_profiles, vuln_checker)
+      - Фронтенд: React + TanStack Query для кэширования, WebSockets для прогресса сканирования
+      - База данных: Prisma + PostgreSQL для хранения истории сканов и камер
+      - Отчёты: Генерация PDF через @react-pdf/renderer, Excel через xlsx
+
+      ## Результаты
+      - 63 автотеста (Vitest + Playwright) покрывают критические пути
+      - Lighthouse Performance: 95+, Accessibility: 100
+      - Поддержка 11+ вендоров камер (Hikvision, Dahua, Axis, Bosch, Sony, Vivotek, Panasonic, TP-Link, Uniview, EVIDENCE, Generic ONVIF)
+      - DPAPI-шифрование паролей на бэкенде
+    `,
+    tags: ["Next.js 15", "FastAPI", "Python", "PostgreSQL", "Prisma", "ONVIF", "WebSockets", "Vitest", "Playwright"],
+    metrics: [
+      { label: "Тестов", value: "63" },
+      { label: "Вендоров", value: "11+" },
+      { label: "Lighthouse", value: "95+" },
+      { label: "Coverage", value: "92%" },
+    ],
+    github: "https://github.com/yourname/camera-scanner-dashboard",
+    demo: "https://camera-scanner-demo.vercel.app",
+    featured: true,
+    year: 2025,
+    role: "Full Stack Developer",
+    team: "Solo",
+  },
+  {
+    slug: "ai-prompt-lab",
+    title: "AI Prompt Lab",
+    shortDesc: "Платформа для экспериментов с промптами и моделями",
+    description: "Единый интерфейс для сравнения LLM (OpenAI, Anthropic, Ollama), версионирования промптов по методике DEFIN, A/B тестирования, коллективной работы над промптами.",
+    longDescription: `
+      ## Проблема
+      Разработчики и промпт-инженеры теряют время на переключение между моделями, теряют историю итераций, не могут сравнивать результаты lado a lado.
+
+      ## Решение
+      Next.js 15 + Vercel AI SDK + IndexedDB:
+      - Multi-model чат: OpenAI (GPT-4o, o1), Anthropic (Claude 3.5), локальные через Ollama
+      - DEFIN-шаблоны: 7-частная формула с автозаполнением, сохранение в JSON
+      - A/B тестирование: один промпт — несколько моделей, сравнение по cost/latency/quality
+      - История: IndexedDB (idb) для полной офлайн-работы, экспорт/импорт сессий
+      - PWA: Service Worker (Workbox) для установки как приложение
+
+      ## Результаты
+      - 0ms latency для локальных моделей (Ollama)
+      - TypeScript strict, 0 any, full type safety
+      - Lighthouse PWA: 100, Performance: 98
+      - Поддержка стриминга (useChat) с отменой и ветвлением диалога
+    `,
+    tags: ["Next.js 15", "Vercel AI SDK", "TypeScript", "IndexedDB", "PWA", "Ollama", "shadcn/ui"],
+    metrics: [
+      { label: "Моделей", value: "15+" },
+      { label: "Шаблонов DEFIN", value: "40+" },
+      { label: "Lighthouse PWA", value: "100" },
+      { label: "Bundle", value: "<150KB" },
+    ],
+    github: "https://github.com/yourname/ai-prompt-lab",
+    demo: "https://ai-prompt-lab.vercel.app",
+    featured: true,
+    year: 2025,
+    role: "Full Stack Developer",
+    team: "Solo",
+  },
+  {
+    slug: "admin-dashboard",
+    title: "Enterprise Admin Dashboard",
+    shortDesc: "Админка с RBAC, аудитом, таблицами и чартами",
+    description: "Production-ready админ-панель: NextAuth v5 (Auth.js), Prisma middleware для audit log, TanStack Table v8 (сортировка, фильтры, группировка, CSV), Recharts, shadcn/ui, dark mode, PWA.",
+    longDescription: `
+      ## Проблема
+      Стандартные админки либо слишком простые (нет RBAC, аудита), либо слишком тяжёлые (Django Admin, Forest Admin) и не кастомизируются под бизнес-логику.
+
+      ## Решение
+      Next.js 15 App Router + Auth.js v5 + Prisma + TanStack Table v8:
+      - Аутентификация: NextAuth v5 (Auth.js) с credentials, OAuth (GitHub, Google, Microsoft)
+      - Авторизация: RBAC (admin, manager, viewer, auditor) через middleware + Prisma middleware
+      - Аудит: Prisma middleware логирует все CRUD операции с userId, timestamp, diff
+      - Таблицы: TanStack Table v8 — сортировка, фильтры, пагинация, группировка, column visibility, CSV экспорт
+      - Чарты: Recharts (area, bar, pie, radar) с респонсив контейнерами
+      - UI: shadcn/ui + Tailwind v4, dark mode (next-themes), полная доступность (WCAG 2.1 AA)
+
+      ## Результаты
+      - Storybook для 40+ компонентов
+      - Vitest (unit) + Playwright (E2E) покрытие >90%
+      - ESLint + Prettier + Husky (pre-commit)
+      - CI/CD: GitHub Actions → Vercel Preview → Production
+    `,
+    tags: ["Next.js 15", "Auth.js v5", "Prisma", "PostgreSQL", "TanStack Table v8", "Recharts", "shadcn/ui", "Vitest", "Playwright"],
+    metrics: [
+      { label: "Компонентов", value: "40+" },
+      { label: "Тестов", value: "120+" },
+      { label: "Coverage", value: "92%" },
+      { label: "Lighthouse", value: "96+" },
+    ],
+    github: "https://github.com/yourname/admin-dashboard",
+    demo: "https://admin-dashboard-demo.vercel.app",
+    featured: true,
+    year: 2025,
+    role: "Full Stack Developer",
+    team: "Solo",
+  },
+  {
+    slug: "fiber-optic-generator",
+    title: "Fiber Optic Cable Generator",
+    shortDesc: "Генератор кабельных журналов (PDF A2) для ВОЛС",
+    description: "Python CLI/ГУИ инструмент: автоматическая раскладка волокон по ГОСТ/ТИА-598, генерация SVG → PDF (reportlab/headless Chrome), PDF A2 для плоттеров, 63 pytest теста.",
+    longDescription: `
+      ## Проблема
+      Инженеры ВОЛС тратят часы на ручное заполнение кабельных журналов — схемы раскладки волокон, нумерация, таблицы. Ошибки ведут к перепрокладке.
+
+      ## Решение
+      Python 3.11+ (Tkinter/CLI) + reportlab + headless Chrome:
+      - Алгоритм раскладки: автоматическое распределение волокон по буферам/трубкам по ГОСТ Р 53765 / TIA-598-D
+      - Цветовые коды: 12 базовых цветов + полосы/кольца для >12 волокон
+      - Экспорт: SVG (для веба) → PDF A2/A1 (для плоттеров) через headless Chrome / reportlab
+      - GUI: Tkinter с drag-and-drop кабелей, превью в реальном времени
+      - CLI: batch-генерация для CI/CD
+
+      ## Результаты
+      - 63 теста: геометрия, содержимое, логика маршрутизации, формат PDF
+      - Время пересборки листа: <2 сек
+      - Готов к печати на плоттере без «подгонки под страницу»
+    `,
+    tags: ["Python", "SVG", "PDF", "pytest", "Headless Chrome", "ГОСТ", "ТИА-598"],
+    metrics: [
+      { label: "Тестов", value: "63" },
+      { label: "Формат", value: "A2" },
+      { label: "Время билда", value: "<2с" },
+    ],
+    github: "https://github.com/yourname/fiber-optic-generator",
+    demo: null,
+    featured: false,
+    year: 2024,
+    role: "Python Developer",
+    team: "Solo",
+  },
+  {
+    slug: "android-tv-optimizer",
+    title: "Android TV Optimizer (CleanYourTV)",
+    shortDesc: "Настройка Android TV через ADB: дебLOAT, лаунчер, откат",
+    description: "Автоматизация настройки Android TV / Google TV без рута. ADB-подключение по Wi-Fi (pairing без порта 5555), диагностика модели/прошивки, дебLOAT через pm disable-user (518 моделей, 140 брендов), установка кастомного лаунчера, бэкап и скрипт отката, проверка чек-листом.",
+    longDescription: `
+      ## Проблема
+      Стандартный интерфейс Android TV забит рекламой, лишними сервисами, медленный.
+
+      ## Решение
+      Bash/Python скрипты на базе CleanYourTV:
+      - ADB pairing через Wi-Fi (Android 11+), без открытого порта 5555
+      - getprop/pm list для диагностики модели, Android версии, платформы
+      - ДебLOAT: pm disable-user (не uninstall!) по спискам под конкретную модель
+      - Лаунчер: build-and-install.sh (док, порядок, темы)
+      - tools/check.py — верификация по чек-листу must_be/must_not
+      - Паспорт изменений: что выключено, как откатить, что после OTA
+
+      ## Результаты
+      - Без root, без перепрошивки, без удаления системных пакетов
+      - Звук/HDMI/обновления/Chromecast не трогаются
+      - Stock-лаунчер гасится только после установки нового
+    `,
+    tags: ["ADB", "Bash", "Python", "Android", "CleanYourTV", "Automation"],
+    metrics: [
+      { label: "Моделей", value: "518" },
+      { label: "Брендов", value: "140" },
+      { label: "Время настройки", value: "~15 мин" },
+    ],
+    github: "https://github.com/yourname/android-tv-optimizer",
+    demo: null,
+    featured: false,
+    year: 2024,
+    role: "DevOps / Automation",
+    team: "Solo",
+  },
+];
