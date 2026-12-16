@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { GitBranch, ExternalLink, ArrowLeft, Tag, Clock, CheckCircle, Code, Database, Server, Globe, Layers, Lightbulb, Mail } from "lucide-react";
+import { GitBranch, ExternalLink, ArrowLeft, Tag, Clock, CheckCircle, Code, Database, Server, Globe, Layers, Lightbulb, Mail, Image as ImageIcon, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { allProjects, type Project } from "../data";
+import Image from "next/image";
+import { useState } from "react";
 
 interface ProjectDetailProps {
   project: Project;
@@ -32,6 +34,10 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
   const categories = [...new Set(categorizedTags.map((t) => t.category))].filter(Boolean);
 
+  // Gallery state
+  const [currentImage, setCurrentImage] = useState(0);
+  const galleryImages = project.images?.gallery || [];
+
   return (
     <article className="py-12">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
@@ -47,6 +53,25 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             </Link>
           </Button>
         </motion.div>
+
+        {/* Hero Image */}
+        {project.images?.hero && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-8 rounded-xl overflow-hidden aspect-video"
+          >
+            <Image
+              src={project.images.hero}
+              alt={project.title}
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 768px) 100vw, 80vw"
+            />
+          </motion.div>
+        )}
 
         {/* Hero */}
         <motion.header
@@ -152,6 +177,74 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               ))}
           </div>
         </motion.section>
+
+        {/* Gallery */}
+        {galleryImages.length > 0 && (
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mb-12"
+          >
+            <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+              <ImageIcon className="h-5 w-5 text-primary" />
+              Скриншоты
+            </h2>
+            <div className="relative">
+              {/* Main image */}
+              <div className="aspect-video rounded-xl overflow-hidden bg-muted/50 mb-4">
+                <Image
+                  src={galleryImages[currentImage]}
+                  alt={`${project.title} — скриншот ${currentImage + 1}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 80vw"
+                />
+              </div>
+              {/* Navigation */}
+              {galleryImages.length > 1 && (
+                <>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => setCurrentImage((prev) => (prev === 0 ? galleryImages.length - 1 : prev - 1))}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
+                    aria-label="Предыдущий скриншот"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => setCurrentImage((prev) => (prev === galleryImages.length - 1 ? 0 : prev + 1))}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
+                    aria-label="Следующий скриншот"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </Button>
+                </>
+              )}
+              {/* Thumbnails */}
+              {galleryImages.length > 1 && (
+                <div className="flex justify-center gap-2 mt-4">
+                  {galleryImages.map((img, i) => (
+                    <button
+                      key={img}
+                      onClick={() => setCurrentImage(i)}
+                      className={`w-16 h-9 rounded overflow-hidden border-2 transition-all ${
+                        i === currentImage ? "border-primary" : "border-transparent hover:border-muted-foreground/30"
+                      }`}
+                      aria-label={`Скриншот ${i + 1}`}
+                      aria-current={i === currentImage ? "true" : "false"}
+                    >
+                      <Image src={img} alt="" fill className="object-cover" sizes="64px" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </motion.section>
+        )}
 
         {/* Architecture Highlights */}
         <motion.section

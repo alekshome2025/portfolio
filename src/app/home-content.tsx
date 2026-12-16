@@ -6,36 +6,10 @@ import { Code, Briefcase, Zap, Brain, ArrowRight, GitBranch, ExternalLink, Shiel
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
+import { allProjects } from "./projects/data";
 
-const featuredProjects = [
-  {
-    title: "Camera Scanner Dashboard",
-    description: "Full-stack IoT дашборд для сканирования сети камер, обнаружения уязвимостей и генерации отчётов. Порт Python → FastAPI + Next.js.",
-    tags: ["Next.js", "FastAPI", "Python", "ONVIF", "PostgreSQL"],
-    href: "/projects/camera-scanner",
-    github: "https://github.com",
-    demo: "https://demo.example.com",
-    featured: true,
-  },
-  {
-    title: "AI Prompt Lab",
-    description: "Инструмент для работы с LLM: шаблоны промптов, стриминг ответов, история, экспорт. Построен на Vercel AI SDK.",
-    tags: ["Next.js", "Vercel AI SDK", "OpenAI", "TypeScript"],
-    href: "/projects/ai-prompt-lab",
-    github: "https://github.com",
-    demo: "https://demo.example.com",
-    featured: false,
-  },
-  {
-    title: "Admin Dashboard Starter",
-    description: "Enterprise-ready админка: RBAC, таблицы с фильтрами, графики, аудит-лог, тёмная тема. На shadcn/ui + TanStack Table.",
-    tags: ["Next.js", "NextAuth", "Prisma", "TanStack Table", "Recharts"],
-    href: "/projects/admin-dashboard",
-    github: "https://github.com",
-    demo: "https://demo.example.com",
-    featured: false,
-  },
-];
+const featuredProjects = allProjects.filter((p) => p.featured);
 
 const skills = [
   { name: "Next.js 15", category: "Frontend", level: 95 },
@@ -210,46 +184,52 @@ export function HomeContent() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredProjects.map((project, index) => (
               <motion.article
-                key={project.title}
+                key={project.slug}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Card className="h-full hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex-1">
-                        <CardTitle className="text-xl">{project.title}</CardTitle>
-                        {project.featured && (
-                          <Badge variant="info" className="mt-2 text-xs">Featured</Badge>
-                        )}
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="flex flex-col flex-1">
-                    <p className="text-muted-foreground text-sm mb-4 flex-1">{project.description}</p>
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {project.tags.slice(0, 4).map((tag) => (
-                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
-                      ))}
-                      {project.tags.length > 4 && (
-                        <Badge variant="outline" className="text-xs">+{project.tags.length - 4}</Badge>
+                <Link href={`/projects/${project.slug}`} className="block">
+                  <Card className="h-full hover:shadow-lg transition-shadow overflow-hidden">
+                    {/* Thumbnail */}
+                    <div className="relative h-40 w-full bg-muted/50 overflow-hidden">
+                      {project.images?.thumb ? (
+                        <Image
+                          src={project.images.thumb}
+                          alt={project.title}
+                          fill
+                          className="object-cover transition-transform duration-300 hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        />
+                      ) : (
+                        <div className="flex items-center justify-center h-full text-muted-foreground">
+                          <Code className="h-12 w-12 opacity-50" />
+                        </div>
                       )}
                     </div>
-                    <div className="flex gap-2">
-                      <Button asChild variant="outline" size="sm" className="flex-1 gap-1">
-                        <Link href={project.github} target="_blank" rel="noopener noreferrer">
-                          <GitBranch className="h-4 w-4" /> Code
-                        </Link>
-                      </Button>
-                      <Button asChild variant="outline" size="sm" className="flex-1 gap-1">
-                        <Link href={project.demo} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4" /> Demo
-                        </Link>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                    <CardHeader>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">
+                          <CardTitle className="text-xl">{project.title}</CardTitle>
+                          {project.featured && (
+                            <Badge variant="info" className="mt-2 text-xs">Featured</Badge>
+                          )}
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="flex flex-col flex-1">
+                      <p className="text-muted-foreground text-sm mb-4 flex-1">{project.shortDesc}</p>
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {project.tags.slice(0, 4).map((tag) => (
+                          <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                        ))}
+                        {project.tags.length > 4 && (
+                          <Badge variant="outline" className="text-xs">+{project.tags.length - 4}</Badge>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               </motion.article>
             ))}
           </div>

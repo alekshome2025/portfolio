@@ -12,6 +12,11 @@ export interface Project {
   year: number;
   role: string;
   team: string;
+  images: {
+    hero: string;
+    thumb: string;
+    gallery: string[];
+  };
 }
 
 export const allProjects: Project[] = [
@@ -50,6 +55,15 @@ export const allProjects: Project[] = [
     year: 2025,
     role: "Full Stack Developer",
     team: "Solo",
+    images: {
+      hero: "/projects/camera-scanner/hero.png",
+      thumb: "/projects/camera-scanner/thumb.png",
+      gallery: [
+        "/projects/camera-scanner/gallery/1-dashboard.png",
+        "/projects/camera-scanner/gallery/2-scan-progress.png",
+        "/projects/camera-scanner/gallery/3-report.png",
+      ],
+    },
   },
   {
     slug: "ai-prompt-lab",
@@ -87,6 +101,15 @@ export const allProjects: Project[] = [
     year: 2025,
     role: "Full Stack Developer",
     team: "Solo",
+    images: {
+      hero: "/projects/ai-prompt-lab/hero.png",
+      thumb: "/projects/ai-prompt-lab/thumb.png",
+      gallery: [
+        "/projects/ai-prompt-lab/gallery/1-chat.png",
+        "/projects/ai-prompt-lab/gallery/2-templates.png",
+        "/projects/ai-prompt-lab/gallery/3-ab-test.png",
+      ],
+    },
   },
   {
     slug: "admin-dashboard",
@@ -125,6 +148,15 @@ export const allProjects: Project[] = [
     year: 2025,
     role: "Full Stack Developer",
     team: "Solo",
+    images: {
+      hero: "/projects/admin-dashboard/hero.png",
+      thumb: "/projects/admin-dashboard/thumb.png",
+      gallery: [
+        "/projects/admin-dashboard/gallery/1-dashboard.png",
+        "/projects/admin-dashboard/gallery/2-users.png",
+        "/projects/admin-dashboard/gallery/3-settings.png",
+      ],
+    },
   },
   {
     slug: "fiber-optic-generator",
@@ -160,6 +192,15 @@ export const allProjects: Project[] = [
     year: 2024,
     role: "Python Developer",
     team: "Solo",
+    images: {
+      hero: "/projects/fiber-optic-generator/hero.png",
+      thumb: "/projects/fiber-optic-generator/thumb.png",
+      gallery: [
+        "/projects/fiber-optic-generator/gallery/1-gui.png",
+        "/projects/fiber-optic-generator/gallery/2-schema.png",
+        "/projects/fiber-optic-generator/gallery/3-pdf-preview.png",
+      ],
+    },
   },
   {
     slug: "android-tv-optimizer",
@@ -196,5 +237,14 @@ export const allProjects: Project[] = [
     year: 2024,
     role: "DevOps / Automation",
     team: "Solo",
+    images: {
+      hero: "/projects/android-tv-optimizer/hero.png",
+      thumb: "/projects/android-tv-optimizer/thumb.png",
+      gallery: [
+        "/projects/android-tv-optimizer/gallery/1-adb-pairing.png",
+        "/projects/android-tv-optimizer/gallery/2-debloat-list.png",
+        "/projects/android-tv-optimizer/gallery/3-launcher.png",
+      ],
+    },
   },
 ];

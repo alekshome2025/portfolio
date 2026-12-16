@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Code, GitBranch, ExternalLink, ArrowRight, Tag, Clock, CheckCircle } from "lucide-react";
+import { Code, GitBranch, ExternalLink, ArrowRight, Tag, Clock, CheckCircle, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { allProjects, type Project } from "./data";
+import Image from "next/image";
 
 interface ProjectsListProps {
   projects: Project[];
@@ -39,7 +40,23 @@ export function ProjectsList({ projects }: ProjectsListProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
             >
-              <Card className="h-full hover:shadow-lg transition-shadow flex flex-col">
+              <Card className="h-full hover:shadow-lg transition-shadow flex flex-col overflow-hidden">
+                {/* Thumbnail */}
+                <div className="relative h-40 w-full bg-muted/50 overflow-hidden">
+                  {project.images?.thumb ? (
+                    <Image
+                      src={project.images.thumb}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-300 hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <div className="flex items-center justify-center h-full text-muted-foreground">
+                      <ImageIcon className="h-12 w-12 opacity-50" />
+                    </div>
+                  )}
+                </div>
                 <CardHeader>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
