@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://your-domain.com"),
   title: {
     default: "Portfolio — Full Stack Developer",
     template: "%s | Portfolio",
