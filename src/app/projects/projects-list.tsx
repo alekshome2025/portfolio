@@ -1,19 +1,42 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Code, GitBranch, ExternalLink, ArrowRight, Tag, Clock, CheckCircle, Image as ImageIcon } from "lucide-react";
+import { Code, GitBranch, ExternalLink, ArrowRight, Tag, Clock, CheckCircle, Image as ImageIcon, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { allProjects, type Project } from "./data";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 interface ProjectsListProps {
   projects: Project[];
 }
 
+const categories = [
+  { name: "Все", tags: [] as string[] },
+  { name: "Full Stack", tags: ["Next.js 15", "FastAPI", "Prisma", "PostgreSQL", "Auth.js v5"] },
+  { name: "AI / ML", tags: ["Vercel AI SDK", "LangChain", "OpenAI", "pgvector", "RAG", "Ollama"] },
+  { name: "Real-time / IoT", tags: ["WebSocket", "MQTT", "TimescaleDB", "ONVIF", "uPlot"] },
+  { name: "SaaS / Enterprise", tags: ["Stripe", "RLS", "React Email", "Resend", "Recharts"] },
+  { name: "Python / CLI", tags: ["Python", "Click", "Rich", "pytest", "SVG", "ADB"] },
+  { name: "DevOps", tags: ["Docker", "GitHub Actions", "CI/CD", "Docker SDK"] },
+];
+
 export function ProjectsList({ projects }: ProjectsListProps) {
+  const [activeCategory, setActiveCategory] = useState("Все");
+
+  const filteredProjects =
+    activeCategory === "Все"
+      ? projects
+      : projects.filter((project) =>
+          project.tags.some((tag) =>
+            categories.find((c) => c.name === activeCategory)?.tags.includes(tag)
+          )
+        );
+
   return (
     <div className="py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -31,14 +54,55 @@ export function ProjectsList({ projects }: ProjectsListProps) {
           </p>
         </motion.div>
 
+        {/* Category Filter */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mb-12"
+        >
+          <div className="flex items-center gap-2 mb-4 text-sm text-muted-foreground">
+            <Filter className="h-4 w-4" />
+            <span>Фильтр по направлению:</span>
+            <span className="ml-auto font-medium text-foreground">
+              {filteredProjects.length} из {projects.length}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <button
+                key={category.name}
+                onClick={() => setActiveCategory(category.name)}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm font-medium transition-colors border",
+                  activeCategory === category.name
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-background text-muted-foreground border-input hover:bg-accent hover:text-accent-foreground"
+                )}
+                aria-pressed={activeCategory === category.name}
+              >
+                {category.name}
+                {category.name !== "Все" && (
+                  <span className="ml-2 text-xs opacity-70">
+                    {projects.filter((p) =>
+                      p.tags.some((tag) => category.tags.includes(tag))
+                    ).length}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <motion.article
               key={project.slug}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
+              layout
             >
               <Card className="h-full hover:shadow-lg transition-shadow flex flex-col overflow-hidden">
                 {/* Thumbnail */}

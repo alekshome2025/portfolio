@@ -18,12 +18,14 @@ const skills = [
   { name: "Tailwind CSS", category: "Frontend", level: 95 },
   { name: "Python", category: "Backend", level: 95 },
   { name: "FastAPI", category: "Backend", level: 90 },
-  { name: "PostgreSQL", category: "Backend", level: 85 },
-  { name: "Prisma ORM", category: "Backend", level: 90 },
+  { name: "PostgreSQL + TimescaleDB", category: "Backend", level: 85 },
+  { name: "Prisma ORM + pgvector", category: "Backend", level: 90 },
   { name: "Docker", category: "DevOps", level: 80 },
   { name: "GitHub Actions", category: "DevOps", level: 85 },
+  { name: "Stripe / Payments", category: "SaaS", level: 85 },
+  { name: "LangChain / RAG", category: "AI", level: 85 },
   { name: "Vercel AI SDK", category: "AI", level: 85 },
-  { name: "Testing (Vitest)", category: "Quality", level: 80 },
+  { name: "Testing (Vitest, pytest)", category: "Quality", level: 85 },
 ];
 
 export function HomeContent() {
