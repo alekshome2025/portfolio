@@ -1,0 +1,39 @@
+Marketplace Product Card Comparison Matrix
+==========================================
+
+Product: Smart Knife NUYING (Ювелирный нож NUYING)
+
+FEATURE COMPARISON GRID: Wildberries vs Ozon vs Яндекс Маркет vs Amazon
+
+┌─────────────────────┬───────────┬─────────┬────────────┬──────────┐
+│ Feature             │ Wildberries│ Ozon   │ ЯМ         │ Amazon   │
+├─────────────────────┼───────────┼─────────┼────────────┼──────────┤
+│ Main Photo (1:1)    │ 5 stars   │ 4 stars │ 4 stars    │ 5 stars  │
+│ Lifestyle Photo     │ 4 stars   │ 5 stars │ 3 stars    │ 4 stars  │
+│ Infographic Specs   │ 5 stars   │ 3 stars │ 4 stars    │ 5 stars  │
+│ Video (9:16)        │ 4 stars   │ 4 stars │ 2 stars    │ 3 stars  │
+│ Size Charts         │ 3 stars   │ 5 stars │ 4 stars    │ 4 stars  │
+│ Material Info       │ 4 stars   │ 4 stars │ 5 stars    │ 5 stars  │
+│ Certificatess       │ 5 stars   │ 4 stars │ 4 stars    │ 5 stars  │
+├─────────────────────┼───────────┼─────────┼────────────┼──────────┤
+│ TOTAL SCORE         │ 39/50     │ 33/50   │ 31/50      │ 41/50    │
+└─────────────────────┴───────────┴─────────┴────────────┴──────────┘
+
+Ключевые выводы:
+1. Amazon лидирует по качеству фото и сертификатов
+2. Ozon сильнее в lifestyle фото и размерных таблицах
+3. Wildberries — лучший баланс, нужно улучшить видео
+4. ЯМ отстаёт в медиаконтенте
+
+Рекомендации для NUYING:
+- Сделать 2 видео-обложки (роботизированный нож + кулинарный процесс)
+- Добавить инфографику "5 преимуществ перед конкурентами"
+- Снять lifestyle с кухне в стиле минимализм
+- Проверить цветопередачу на всех маркетплейсах
+
+Конкуренты (5 топ-анализируемых):
+1. ZYPLAY Smart Knife — 4.7★ (WB), 99% покрытие фото
+2. KAI Smart Blade — 4.5★ (Amazon), A+ Content реализован
+3. Victorinox Swisstool — 4.6★ (WB), 15 фото
+4. Wüsthof Precision — 4.8★ (Amazon), 12 видео
+5. BOSCH Kitchen Pro — 4.4★ (Ozon), 8K фото

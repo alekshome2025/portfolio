@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wbGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  
+  <!-- Header -->
+  <rect x="0" y="0" width="1080" height="120" fill="#2563eb"/>
+  <text x="540" y="75" font-family="Inter, sans-serif" font-size="28" fill="#ffffff" text-anchor="middle" font-weight="700">OZON MARKET - PRODUCT CARD</text>
+  
+  <!-- Main Photo (Ratio 3:4) -->
+  <rect x="540" y="120" width="540" height="720" fill="#e5e7eb"/>
+  <text x="810" y="480" font-family="Inter, sans-serif" font-size="16" fill="#6b7280" text-anchor="middle">MAIN PHOTO</text>
+  <text x="810" y="520" font-family="Inter, sans-serif" font-size="14" fill="#9ca3af" text-anchor="middle">3:4 ratio</text>
+  <text x="810" y="550" font-family="Inter, sans-serif" font-size="14" fill="#9ca3af" text-anchor="middle">1500×2000px</text>
+  
+  <!-- Info Panel -->
+  <rect x="0" y="120" width="540" height="720" fill="url(#wbGradient)">
+    <!-- Product Title -->
+    <text x="30" y="60" font-family="Inter, sans-serif" font-size="18" fill="#1f2937" font-weight="600">NUYING Smart Knife</text>
+    <!-- Price -->
+    <text x="30" y="100" font-family="Inter, sans-serif" font-size="24" fill="#2563eb" font-weight="700">2 490 ₽</text>
+    <text x="60" y="130" font-family="Inter, sans-serif" font-size="12" fill="#6b7280">~20% off</text>
+    
+    <!-- Rating -->
+    <text x="30" y="170" font-family="Inter, sans-serif" font-size="16" fill="#1f2937" font-weight="500">★★★★☆ 4.7 (128)</text>
+    
+    <!-- Characteristics -->
+    <text x="30" y="210" font-family="Inter, sans-serif" font-size="14" fill="#6b7280" font-weight="500">Характеристики:</text>
+    <text x="50" y="245" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">• Материал: нержавеющая сталь</text>
+    <text x="50" y="265" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">• Длина: 30 см</text>
+    <text x="50" y="285" font-family="Inter, sans-serif" font-size="12" fill="#4b5563">• Вес: 120 г</text>
+    
+    <!-- Infographic 1 -->
+    <rect x="30" y="320" width="480" height="120" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-opacity="0.5"/>
+    <text x="50" y="355" font-family="Inter, sans-serif" font-size="14" fill="#1e40af" font-weight="600">Преимущества продукта</text>
+    <text x="50" y="380" font-family="Inter, sans-serif" font-size="11" fill="#334155">• Интеллектуальное направление реза</text>
+    <text x="50" y="400" font-family="Inter, sans-serif" font-size="11" fill="#334155">• Антикоррозионное покрытие</text>
+    <text x="50" y="420" font-family="Inter, sans-serif" font-size="11" fill="#334155">• Система противоскольжения</text>
+    
+    <!-- Infographic 2 -->
+    <rect x="30" y="455" width="480" height="120" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-opacity="0.5"/>
+    <text x="50" y="490" font-family="Inter, sans-serif" font-size="14" fill="#166534" font-weight="600">Гarantee</text>
+    <text x="50" y="515" font-family="Inter, sans-serif" font-size="11" fill="#334155">Гарантия 2 года на всю серию</text>
+    <text x="50" y="535" font-family="Inter, sans-serif" font-size="11" fill="#334155">Возврат в течение 30 дней</text>
+    <text x="50" y="555" font-family="Inter, sans-serif" font-size="11" fill="#334155">Бесплатная доставка</text>
+  </rect>
+  
+  <!-- Button -->
+  <rect x="30" y="860" width="480" height="80" rx="10" fill="#2563eb"/>
+  <text x="70" y="480" font-family="Inter, sans-serif" font-size="20" fill="#ffffff" font-weight="700">Купить теперь</text>
+  
+  <!-- Seller Badge -->
+  <rect x="30" y="955" width="160" height="40" rx="5" fill="#f3f4f6"/>
+  <text x="110" y="980" font-family="Inter, sans-serif" font-size="12" fill="#374151" text-anchor="middle" font-weight="500">Продавец: NUYING Official</text>
+  
+  <!-- Footer -->
+  <text x="540" y="1880" font-family="Inter, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle"> Ozon Market Product Card Template | AI-Optimized | 2026</text>
+</svg>

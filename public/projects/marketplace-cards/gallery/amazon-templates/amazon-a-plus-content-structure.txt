@@ -1,0 +1,105 @@
+Amazon A+ Content (ESA) - Product Showcase Structure
+=====================================================
+
+Product: NUYING Smart Knife
+Brand Registered: YES (Premium Brand Registry)
+
+CONTENT MODULE TYPES:
+┌─────────────────────────────────────────────────────────────────────┐
+│ Module 1: Header (Brand Logo + Product Hero Image)                  │
+│ Module 2: Single Image + Text (Main Benefit)                      │
+│ Module 3: Standard (4 Images + 4 Text Columns)                    │
+│ Module 4: Comparison Chart (vs Competitor)                        │
+│ Module 5: Text Block (Specifications + Features)                  │
+│ Module 6: Single Image + Text (Bundle/Bundle)                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+REQUIRED SPECIFICATIONS:
+┌─────────────────────────────────────────────────────────────────────┐
+│ Image Size: 970 × 600 px minimum                                    │
+│ Aspect Ratio: 8:5 to 3:2                                          │
+│ Format: JPG (70-90% quality) or PNG                               │
+│ File Size: Maximum 5 MB                                           │
+│ Background: White or light, product fills 85% of frame            │
+│ Text Overlay: PROHIBITED                                            │
+│ Border: None                                                        │
+└─────────────────────────────────────────────────────────────────────┘
+
+MODULE STRUCTURE EXAMPLE:
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODULE 1: HERO SECTION                                              │
+├─────────────────────────────────────────────────────────────────────┤
+│ Main Image: Smart Knife on white background (85% frame coverage)    │
+│ Logo: Top left corner, 100×100 px                                 │
+│ Product Name: "NUYING Smart Knife" (Title Case)                    │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODULE 2: SINGLE IMAGE + TEXT                                      │
+├─────────────────────────────────────────────────────────────────────┤
+│ Image: Close-up of blade showing precision                       │
+│ Headline: "Precision-Cut for Every Meal"                         │
+│ Body: "Engineered with ultra-durable steel for 10-year edge retention"│
+│ Background: White                                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODULE 3: STANDARD (4+4)                                           │
+├─────────────────────────────────────────────────────────────────────┤
+│ Image 1: Knife in kitchen context          │ Text 1: "Ergonomic Design"  │
+│ Image 2: Blade material detail             │ Text 2: "Japanese VG-10 steel"│
+│ Image 3: Size reference (hand model)       │ Text 3: "Perfect 30cm length"   │
+│ Image 4: Packaging + warranty badge        │ Text 4: "2-year guarantee"    │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODULE 4: COMPARISON CHART                                       │
+├─────────────────────────────────────────────────────────────────────┤
+│ Feature        │ Our Product │ Competitor A │ Competitor B        │
+├────────────────┼─────────────┼──────────────┼─────────────────────┤
+│ Blade Material │ VG-10 Steel │ 420 Stainless│ VG-10 Steel         │
+│ Edge Retention │ 10 Years    │ 2 Years      │ 5 Years             │
+│ Handle         │ PTFE Coated │ Plastic      │ Stainless Steel     │
+│ Warranty       │ 2 Years     │ 1 Year       │ 2 Years             │
+└────────────────┴─────────────┴──────────────┴─────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODULE 5: TEXT BLOCK                                               │
+├─────────────────────────────────────────────────────────────────────┤
+│ Header: "Технические характеристики"                            │
+│ • Длина лезвия: 30 см                                              │
+│ • Длина рукояти: 12 см                                            │
+│ • Материал лезвия: Японская сталь VG-10                           │
+│ • Материал рукояти: ПТФ покрытие                                 │
+│ • Вес: 120 г                                                    │
+│ • Страна изготовления: Япония                                   │
+│ • Сертификаты: ГОСТ Р 52713-2007, ISO 9001                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+CONTENT BEST PRACTICES:
+• First 2 modules above the fold (most important)
+• Use natural lighting and multiple angles
+• Include lifestyle context
+• Highlight unique selling points
+• Add trust signals (certificates, materials)
+• Keep text concise (max 150 chars per block)
+• Use consistent brand colors
+
+APPROVAL REQUIREMENTS:
+• Brand registered required for A+
+• Content review: 2-3 business days
+• Quality check: Images must be professional photography
+• No markdown, HTML, or embedded links
+• Mobile responsive design
+
+OPTIMIZATION METRICS:
+• A+ Content conversion lift: +15-35%
+• Time on page: +42% with A+
+• Bounce rate reduction: -27%
+• SEO boost: Rich media content indexed
+
+AI GENERATION PROMPT:
+"Professional kitchen product photography, smart knife on white background, 
+Amazon A+ content style, high contrast product, subtle shadows,
+8K quality, product photography aesthetic, no text overlay"

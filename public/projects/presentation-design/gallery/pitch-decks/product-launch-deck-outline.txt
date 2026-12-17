@@ -1,0 +1,143 @@
+Product Launch Pitch Deck - Outline & Structure
+=================================================
+
+Product: TaskFlow AI - Intelligent Project Management
+Audience: Pre-seed Investors ($500K target)
+Duration: 10-12 minutes
+Slides: 12-15
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 1: COVER                                                    │
+│ Title: TaskFlow AI                                                  │
+│ Tagline: "Project management that thinks ahead"                  │
+│ Visual: Sleek dashboard screenshot with AI assistant            │
+│ Logo: Top left, tagline bottom center                             │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 2: PROBLEM                                                  │
+│ Visual: Confused team in meeting (stock photo style)               │
+│ Headline: "Teams waste 30% of their time on coordination"        │
+│ Stats: 34% of PM failures = poor communication (source: PMI)       │
+│ Quote: "We need 3 tools to do what one should do"                │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 3: SOLUTION                                                 │
+│ Visual: Clean dashboard screenshot                               │
+│ Headline: "One platform, zero context-switching"                 │
+│ 3-column benefit display:                                        │
+│ 1. AI-Powered Scheduling (automated timeline)                    │
+│ 2. Smart Task Prioritization (focus mode)                      │
+│ 3. Predictive Risk Alerts (before problems)                    │
+│ Animation: Icons slide in with checkmarks                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 4: MARKET OPPORTUNITY                                       │
+│ X-Axis: TAM $72B → SAM $12B → SOM $1.2B (stacked bar chart)      │
+│ Y-Axis: Growth Rate (23% CAGR)                                   │
+│ Key stat: "Addressable market growing 3x faster than overall PM" │
+│ Source: Gartner 2026, Statista 2025                                │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 5: PRODUCT DEMO                                             │
+│ Format: 45-second screen recording (no audio)                   │
+│ Scenes:                                                            │
+│ 1. New project setup (automated timeline)                        │
+│ 2. AI assistant suggesting priorities                          │
+│ 3. Risk alert notification                                       │
+│ 4. Team collaboration in action                                 │
+│ Requirements: No cursor, smooth transitions                      │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 6: TRACTION                                                 │
+│ Layout: Comparison table (Current vs Target)                     │
+│ Current: 10,000 MAU, $50K MRR, 3% churn, 67 NPS                  │
+│ Target (12mo): 50,000 MAU, $500K MRR, <5% churn, 75 NPS          │
+│ Visual: Upward trending line graph                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 7: COMPETITION                                              │
+│ Positioning Map:                                                   │
+│ X: Complexity (Low → High)                                       │
+│ Y: Sophistication (Low → High)                                 │
+│ Your product: Upper-right quadrant (high complexity, premium)    │
+│ Competitors: Lower quadrants (missing sophistication)           │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 8: BUSINESS MODEL                                           │
+│ Tiered pricing table:                                              │
+│ • Free: $0, basic features, unlimited users                     │
+│ • Pro: $12/user/mo, AI features, up to 100 users                 │
+│ • Team: $20/user/mo, admin tools, unlimited users                │
+│ • Enterprise: Custom pricing, SSO, dedicated support             │
+│ Key metric: LTV/CAC > 3                                          │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 9: FINANCIALS                                               │
+│ 3-year projection chart:                                           │
+│ Year 1: $180K ARR (1,000 users)                                   │
+│ Year 2: $1.2M ARR (8,000 users)                                  │
+│ Year 3: $4.8M ARR (25,000 users)                                 │
+│ Key assumptions: Churn <5%, Expansion 25%                        │
+│ Burn rate: $45K/month                                            │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 10: TEAM                                                    │
+│ 3-column layout:                                                   │
+│ CEO: Alex (ex-Product Manager @Asana, 5 years)                   │
+│ CTO: Maria (PhD ML, built AI systems for $1B+ companies)         │
+│ CMO: John (growth hacker, scaled 3 startups to $10M+)            │
+│ Advisors: 2 serial entrepreneurs, 1 enterprise sales legend     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 11: ASK                                                     │
+│ Clear request: "$500K Pre-Seed"                                    │
+│ Use of funds pie chart:                                          │
+│ 40% Engineering (build enterprise features)                      │
+│ 30% Sales & Marketing (hiring + paid acquisition)                 │
+│ 20% Product (UX research + design)                               │
+│ 10% Operations + Legal                                           │
+│ Expected outcomes table:                                         │
+│ • 5 engineers hired by Q2 2026                                   │
+│ • 10,000 users by year-end                                       │
+│ • $1M ARR by 2027                                                │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ SLIDE 12: CLOSING                                                 │
+│ Visual: "Let's Build the Future Together" with abstract background │
+│ Contact: alex@taskflow.ai | +1 (555) 123-4567                      │
+│ QR code linking to data room (optional)                          │
+└─────────────────────────────────────────────────────────────────────┘
+
+ANIMATION TIMING:
+• Slide entrance: 300ms fade + slide up
+• Chart build: 500ms draw animation
+• Icon appear: 200ms scale
+• Total: 10-12 seconds per slide
+
+COLORS:
+• Primary: #2563EB (Blue 600)
+• Secondary: #7C3AED (Violet 600)
+• Accent: #F59E0B (Amber 500)
+• Background: #F8FAFC (Gray 50)
+
+FONTS:
+• Headings: Inter Bold
+• Body: Inter Regular
+• Captions: Inter Light
+
+SUCCESS METRICS:
+• Slide completion: >80%
+• Questions asked: 3-4 per deck
+• Follow-up meetings: >70%
+• Funding secured: >60% (for pre-seed)

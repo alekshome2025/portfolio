@@ -1,0 +1,82 @@
+{
+  "product": {
+    "name": "2025 Architecture Calendar",
+    "brand": "MoscowArchitecture",
+    "category": "Print Products",
+    "format": "A2 Wall Calendar",
+    "language": "Russian"
+  },
+  "printSpecifications": {
+    "dimensions": {
+      "widthMm": 420,
+      "heightMm": 594,
+      "dpi": 300,
+      "colorMode": "CMYK"
+    },
+    "bleed": "5mm",
+    "cropMarks": true,
+    "fileFormat": "PDF",
+    "paperWeight": "250gsm",
+    "finish": "Matte with UV protection"
+  },
+  "calendarGrid": {
+    "startDate": "2025-01-01",
+    "endDate": "2025-12-31",
+    "includeHolidays": {
+      "russian": ["01-01", "02-23", "05-01", "05-09", "11-07", "12-31"],
+      "international": []
+    },
+    "lunarPhases": true,
+    "weekNumbers": false
+  },
+  "designAssets": {
+    "backgroundImages": [
+      {
+        "month": "January",
+        "building": "Federation Tower",
+        "style": "Modernism",
+        "lighting": "Golden hour, snow"
+      },
+      {
+        "month": "February", 
+        "building": "Moscow State University",
+        "style": "Socialist Realism",
+        "lighting": "University courtyard, spring"
+      }
+    ],
+    "colorPalette": {
+      "primary": "#1E3A8A",
+      "secondary": "#7C3AED",
+      "accent": "#F59E0B",
+      "background": "#F3F4F6"
+    },
+    "typography": {
+      "headingFont": "Playfair Display",
+      "bodyFont": "Montserrat",
+      "dateFont": "Roboto",
+      "headingSize": "48pt",
+      "bodySize": "18pt"
+    }
+  },
+  "productionWorkflow": {
+    "totalHours": 4.5,
+    "aiGenerationHours": 1,
+    "layoutHours": 2,
+    "reviewHours": 0.5,
+    "exportHours": 1
+  },
+  "qualityChecklist": [
+    "300 DPI verified",
+    "CMYK color mode",
+    "Bleed and crop marks included",
+    "Fonts embedded",
+    "No registration marks on final output",
+    "QR code scannable"
+  ],
+  "marketPerformance": {
+    "printRun": 10000,
+    "price": 750,
+    "revenue": 7500000,
+    "roi": 0.34
+  }
+}
