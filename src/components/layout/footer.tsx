@@ -3,10 +3,10 @@ import { GitBranch, Link as LinkedinIcon, Send, Mail, Code, Heart, Rss } from "l
 import { cn } from "@/lib/utils";
 
 const socialLinks = [
-  { name: "GitHub", href: "https://github.com", icon: GitBranch, ariaLabel: "GitHub" },
+  { name: "GitHub", href: "https://github.com/alekshome2025", icon: GitBranch, ariaLabel: "GitHub" },
   { name: "LinkedIn", href: "https://linkedin.com", icon: LinkedinIcon, ariaLabel: "LinkedIn" },
   { name: "Telegram", href: "https://t.me", icon: Send, ariaLabel: "Telegram" },
-  { name: "Email", href: "mailto:hello@example.com", icon: Mail, ariaLabel: "Email" },
+  { name: "Email", href: "mailto:alekshome2022@gmail.com", icon: Mail, ariaLabel: "Email" },
   { name: "RSS", href: "/feed.xml", icon: Rss, ariaLabel: "RSS Feed" },
 ];
 

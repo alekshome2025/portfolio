@@ -12,9 +12,9 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 const socialLinks = [
-  { name: "Email", href: "mailto:your.email@example.com", icon: Mail, description: "Основной способ связи", color: "text-blue-500" },
+  { name: "Email", href: "mailto:alekshome2022@gmail.com", icon: Mail, description: "Основной способ связи", color: "text-blue-500" },
   { name: "Telegram", href: "https://t.me/yourusername", icon: Send, description: "Быстрые вопросы", color: "text-blue-500" },
-  { name: "GitHub", href: "https://github.com/yourusername", icon: GitBranch, description: "Код и проекты", color: "text-foreground" },
+  { name: "GitHub", href: "https://github.com/alekshome2025", icon: GitBranch, description: "Код и проекты", color: "text-foreground" },
   { name: "LinkedIn", href: "https://linkedin.com/in/yourusername", icon: Link, description: "Профессиональный профиль", color: "text-blue-600" },
 ];
 

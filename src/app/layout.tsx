@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://your-domain.com";
+const siteUrl = "https://portfolio-eosin-eight-60.vercel.app";
 const authorName = "Your Name";
 const authorGithub = "https://github.com/yourusername";
 const authorLinkedin = "https://linkedin.com/in/yourusername";

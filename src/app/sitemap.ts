@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const baseUrl = "https://your-domain.com";
+const baseUrl = "https://portfolio-eosin-eight-60.vercel.app";
 
 const staticRoutes = [
   "",

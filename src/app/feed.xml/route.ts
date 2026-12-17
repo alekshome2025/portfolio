@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://your-domain.com";
-const authorName = "Your Name";
-const authorEmail = "your.email@example.com";
+const siteUrl = "https://portfolio-eosin-eight-60.vercel.app";
+const authorName = "Alex";
+const authorEmail = "alekshome2022@gmail.com";
 
 // TODO: Replace with actual blog posts from MDX files
 const posts = [

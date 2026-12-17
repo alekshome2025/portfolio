@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     // const resend = new Resend(process.env.RESEND_API_KEY);
     // await resend.emails.send({
     //   from: 'Portfolio <onboarding@resend.dev>',
-    //   to: ['your.email@example.com'],
+    //   to: ['alekshome2022@gmail.com'],
     //   subject: `[Portfolio] ${validated.subject}: ${validated.name}`,
     //   html: `<p><strong>Имя:</strong> ${validated.name}</p><p><strong>Email:</strong> ${validated.email}</p><p><strong>Тема:</strong> ${validated.subject}</p><p><strong>Сообщение:</strong></p><p>${validated.message.replace(/\n/g, '<br>')}</p>`,
     // });
