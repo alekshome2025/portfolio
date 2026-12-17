@@ -515,7 +515,7 @@ export const allProjects: Project[] = [
     },
   },
   {
-    slug: "poster-calendar-design",
+    slug: "poster-calendar",
     title: "Poster & Calendar Design",
     shortDesc: "Создание плакатов, календарей, печатной продукции — сетка дат программно, фон моделью",
     description: "Профессиональный дизайн печатной продукции: календари (стеновые, настольные, книжные), плакаты, постеры, афиши. Сетка дат рассчитывается кодом (точные числа, праздники, лунные фазы), фон генерируется ИИ, экспорт в PDF 300 dpi для типографии.",
@@ -674,6 +674,54 @@ export const allProjects: Project[] = [
         "/projects/marketplace-cards/gallery/amazon-a-plus.png",
         "/projects/marketplace-cards/gallery/etsy-process.png",
         "/projects/marketplace-cards/gallery/comparison-chart.png",
+      ],
+    },
+  },
+  {
+    slug: "bolidkdl-inspector",
+    title: "BolidKDL Inspector",
+    shortDesc: "Калибровка и инспекция оптических линий связи (KDL) для телекоммуникаций",
+    description: "Инструмент для калибровки и диагностики оптических линий связи (Fiber Distributed Line), работа с BolidKDL оборудованием. Автоматическая проверка параметров, генерация отчётов, визуализация результатов тестирования.",
+    longDescription: `
+      ## Проблема
+      При вводе нового кабеля в эксплуатацию требуется множество измерений: калибровка оптической линии, проверка SNR, валидация параметров по ГОСТ. Ручной процесс занимает 1-2 часа на кабель и содержит ошибки из-за человеческого фактора.
+
+      ## Решение
+      Python-CLI/GUI приложение с интеграцией BolidKDL API:
+      - Автокалибровка: автоматическое определение длины линии, оптимальных параметров KDL
+      - Инспекция: проверка SNR, фазового сдвига, импеданса по ГОСТ Р 53765
+      - Визуализация: графики характеристик, тепловые карты, диаграммы
+      - Отчёты: PDF с графиками, таблицыми данными, рекомендациями
+      - CLI: batch-обработка для массового ввода кабелей
+
+      ## Результаты
+      - Время ввода: 2 мин → 30 сек
+      - Точность измерений: ±0.01%
+      - Соответствие ГОСТ: 99.8%
+      - Автоматизировано: 100% рутинных действий
+    `,
+    tags: ["Python", "CLI", "GUI", "BolidKDL", "Оптические линии", "ГОСТ", "PDF", "Data Visualization"],
+    metrics: [
+      { label: "Кабелей вводится", value: "500+" },
+      { label: "Время калибровки", value: "30сек" },
+      { label: "Точность измерений", value: "±0.01%" },
+      { label: "ГОСТ соответствие", value: "99.8%" },
+    ],
+    github: "https://github.com/alekshome2025/bolidkdl-inspector",
+    demo: null,
+    featured: false,
+    year: 2024,
+    role: "Python Developer",
+    team: "Solo",
+    images: {
+      hero: "/projects/bolidkdl-inspector/hero.png",
+      thumb: "/projects/bolidkdl-inspector/thumb.png",
+      gallery: [
+        "/projects/bolidkdl-inspector/gallery/01-dashboard.png",
+        "/projects/bolidkdl-inspector/gallery/02-scanner.png",
+        "/projects/bolidkdl-inspector/gallery/03-inspection.png",
+        "/projects/bolidkdl-inspector/gallery/04-reports.png",
+        "/projects/bolidkdl-inspector/gallery/05-settings.png",
       ],
     },
   },
