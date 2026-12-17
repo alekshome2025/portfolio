@@ -59,9 +59,33 @@ export const allProjects: Project[] = [
       hero: "/projects/camera-scanner/hero.png",
       thumb: "/projects/camera-scanner/thumb.png",
       gallery: [
-        "/projects/camera-scanner/gallery/1-dashboard.png",
-        "/projects/camera-scanner/gallery/2-scan-progress.png",
-        "/projects/camera-scanner/gallery/3-report.png",
+        "/projects/camera-scanner/gallery/01-cameras-light.png",
+        "/projects/camera-scanner/gallery/02-cameras-dark.png",
+        "/projects/camera-scanner/gallery/03-scanner-light.png",
+        "/projects/camera-scanner/gallery/04-scanner-dark.png",
+        "/projects/camera-scanner/gallery/05-reports-light.png",
+        "/projects/camera-scanner/gallery/06-reports-dark.png",
+        "/projects/camera-scanner/gallery/07-audit-light.png",
+        "/projects/camera-scanner/gallery/08-audit-dark.png",
+        "/projects/camera-scanner/gallery/09-database-light.png",
+        "/projects/camera-scanner/gallery/10-database-dark.png",
+        "/projects/camera-scanner/gallery/11-journal-light.png",
+        "/projects/camera-scanner/gallery/12-journal-dark.png",
+        "/projects/camera-scanner/gallery/13-license-light.png",
+        "/projects/camera-scanner/gallery/14-license-dark.png",
+        "/projects/camera-scanner/gallery/15-credentials.png",
+        "/projects/camera-scanner/gallery/16-settings-light.png",
+        "/projects/camera-scanner/gallery/17-settings-dark.png",
+        "/projects/camera-scanner/gallery/18-help-light.png",
+        "/projects/camera-scanner/gallery/19-help-dark.png",
+        "/projects/camera-scanner/gallery/20-pro-light.png",
+        "/projects/camera-scanner/gallery/21-pro-dark.png",
+        "/projects/camera-scanner/gallery/22-workspace.png",
+        "/projects/camera-scanner/gallery/23-ribbon.png",
+        "/projects/camera-scanner/gallery/24-shell.png",
+        "/projects/camera-scanner/gallery/25-menus.png",
+        "/projects/camera-scanner/gallery/26-gen-transfer.png",
+        "/projects/camera-scanner/gallery/27-gen-issue.png",
       ],
     },
   },
@@ -196,9 +220,13 @@ export const allProjects: Project[] = [
       hero: "/projects/fiber-optic-generator/hero.png",
       thumb: "/projects/fiber-optic-generator/thumb.png",
       gallery: [
-        "/projects/fiber-optic-generator/gallery/1-gui.png",
-        "/projects/fiber-optic-generator/gallery/2-schema.png",
-        "/projects/fiber-optic-generator/gallery/3-pdf-preview.png",
+        "/projects/fiber-optic-generator/gallery/01-start.png",
+        "/projects/fiber-optic-generator/gallery/02-square-round.png",
+        "/projects/fiber-optic-generator/gallery/03-square-sharp.png",
+        "/projects/fiber-optic-generator/gallery/04-columns-dialog.png",
+        "/projects/fiber-optic-generator/gallery/05-table.png",
+        "/projects/fiber-optic-generator/gallery/14-columns.png",
+        "/projects/fiber-optic-generator/gallery/62-inputs-final.png",
       ],
     },
   },
@@ -434,6 +462,51 @@ export const allProjects: Project[] = [
         "/projects/devops-cli-toolkit/gallery/1-overview.png",
         "/projects/devops-cli-toolkit/gallery/2-details.png",
         "/projects/devops-cli-toolkit/gallery/3-reports.png",
+      ],
+    },
+  },
+  {
+    slug: "bolidkdl-inspector",
+    title: "BolidKDL Inspector",
+    shortDesc: "Утилита для анализа и проверки KDL-файлов",
+    description: "Пошаговая инструкция по использованию BolidKDL Inspector для анализа KDL-файлов, сканирования сети, опроса устройств и генерации отчетов.",
+    longDescription: `
+      ## Проблема
+      Пользователи BolidKDL нуждаются в простой утилите для анализа KDL-файлов и проверки устройств в сети.
+
+      ## Решение
+      BolidKDL Inspector - пошаговая утилита, которая помогает пользователям:
+      - Подключаться к устройствам через сеть
+      - Сканировать сеть на наличие KDL-устройств
+      - Опрашивать устройства и получать параметры
+      - Генерировать отчеты о состоянии устройств
+
+      ## Результаты
+      - Упрощенный процесс анализа KDL-файлов
+      - Визуальная пошаговая инструкция
+      - Автоматическая генерация отчетов
+    `,
+    tags: ["Python", "KDL", "Network", "Analysis", "GUI"],
+    metrics: [
+      { label: "Шагов", value: "5" },
+      { label: "Формат", value: "A4" },
+      { label: "Время", value: "<5 мин" },
+    ],
+    github: "https://github.com/alekshome2025/bolidkdl-inspector",
+    demo: null,
+    featured: false,
+    year: 2024,
+    role: "Python Developer",
+    team: "Solo",
+    images: {
+      hero: "/projects/fiber-optic-generator/hero.png",
+      thumb: "/projects/fiber-optic-generator/thumb.png",
+      gallery: [
+        "/projects/fiber-optic-generator/gallery/шаг1-подключение.png",
+        "/projects/fiber-optic-generator/gallery/шаг2-сканирование.png",
+        "/projects/fiber-optic-generator/gallery/шаг3-опрос.png",
+        "/projects/fiber-optic-generator/gallery/шаг4-параметры.png",
+        "/projects/fiber-optic-generator/gallery/шаг5-отчёт.png",
       ],
     },
   },

@@ -30,6 +30,7 @@ export function Footer() {
             <h3 className="font-semibold">Навигация</h3>
             <ul className="mt-4 space-y-2">
               <li><Link href="/projects" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Проекты</Link></li>
+              <li><Link href="/artifacts" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Артефакты</Link></li>
               <li><Link href="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Обо мне</Link></li>
               <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Контакты</Link></li>
               <li><Link href="/feed.xml" className="text-sm text-muted-foreground hover:text-foreground transition-colors">RSS Feed</Link></li>

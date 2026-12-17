@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Проекты", href: "/projects" },
+  { name: "Артефакты", href: "/artifacts" },
   { name: "Блог", href: "/blog" },
   { name: "Обо мне", href: "/about" },
   { name: "Контакты", href: "/contact" },
@@ -40,7 +41,7 @@ export function Header() {
               <NavigationMenuList>
                 {navigation.map((item) => (
                   <NavigationMenuItem key={item.name}>
-                    <NavigationMenuLink href={item.name}>{item.name}</NavigationMenuLink>
+                    <NavigationMenuLink href={item.href}>{item.name}</NavigationMenuLink>
                   </NavigationMenuItem>
                 ))}
               </NavigationMenuList>
