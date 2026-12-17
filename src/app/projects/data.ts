@@ -466,47 +466,269 @@ export const allProjects: Project[] = [
     },
   },
   {
-    slug: "bolidkdl-inspector",
-    title: "BolidKDL Inspector",
-    shortDesc: "Утилита для анализа и проверки KDL-файлов",
-    description: "Пошаговая инструкция по использованию BolidKDL Inspector для анализа KDL-файлов, сканирования сети, опроса устройств и генерации отчетов.",
+    slug: "ai-image-generation",
+    title: "AI Image Generation & Restoration",
+    shortDesc: "Генерация изображений, реставрация фото, колоризация, исправление артефактов",
+    description: "Полный цикл работы с ИИ-изображениями: промпт-инжиниринг по методике DEFIN, генерация через GPT-Image, Midjourney, Stable Diffusion, реставрация старых фото (удаление царапин, шума, колоризация), исправление рук/лиц, апскейл до 8K, сохранение идентичности лиц (identity lock).",
     longDescription: `
-      ## Проблема
-      Пользователи BolidKDL нуждаются в простой утилите для анализа KDL-файлов и проверки устройств в сети.
+      ## Возможности
+      - **Генерация с нуля**: художественные иллюстрации, концепт-арт, фотореализм, 3D-рендеры
+      - **Реставрация фото**: удаление дефектов, колоризация ЧБ фото, ультра-реконструкция лиц 99%
+      - **Identity Lock**: сохранение возраста и пропорций лица (ребёнок 10 лет не выйдет 16-летним)
+      - **Работа по референсу**: перенос стиля, композиции, персонажа с сохранением товара/объекта
+      - **Промпт-инжиниринг DEFIN**: 7-частная формула для воспроизводимых результатов
+      - **Качество**: 1K/2K/4K/8K с проверкой возможностей модели
 
-      ## Решение
-      BolidKDL Inspector - пошаговая утилита, которая помогает пользователям:
-      - Подключаться к устройствам через сеть
-      - Сканировать сеть на наличие KDL-устройств
-      - Опрашивать устройства и получать параметры
-      - Генерировать отчеты о состоянии устройств
+      ## Инструменты
+      GPT-Image 2.5, Midjourney v6, Stable Diffusion XL, Nano Banana Pro, Seedream 5.0, ControlNet, IP-Adapter
 
-      ## Результаты
-      - Упрощенный процесс анализа KDL-файлов
-      - Визуальная пошаговая инструкция
-      - Автоматическая генерация отчетов
+      ## Примеры кейсов
+      - Реставрация семейного архива 1960-х (50+ фото)
+      - Генерация аватаров для SaaS с единым стилем
+      - Создание персонажей для short-drama (identity lock)
+      - Исправление артефактов генерации (руки, текстуры, перспектива)
     `,
-    tags: ["Python", "KDL", "Network", "Analysis", "GUI"],
+    tags: ["AI Art", "Prompt Engineering", "Restoration", "GPT-Image", "Midjourney", "Stable Diffusion", "ControlNet", "Identity Lock", "DEFIN"],
     metrics: [
-      { label: "Шагов", value: "5" },
-      { label: "Формат", value: "A4" },
-      { label: "Время", value: "<5 мин" },
+      { label: "Моделей", value: "8+" },
+      { label: "Качество", value: "до 8K" },
+      { label: "Режимов реставрации", value: "12" },
+      { label: "Стилей в каталоге", value: "45+" },
     ],
-    github: "https://github.com/alekshome2025/bolidkdl-inspector",
+    github: "https://github.com/alekshome2025/ai-image-workflows",
     demo: null,
-    featured: false,
-    year: 2024,
-    role: "Python Developer",
+    featured: true,
+    year: 2025,
+    role: "AI Artist / Prompt Engineer",
     team: "Solo",
     images: {
-      hero: "/projects/fiber-optic-generator/hero.png",
-      thumb: "/projects/fiber-optic-generator/thumb.png",
+      hero: "/projects/ai-image-generation/hero.png",
+      thumb: "/projects/ai-image-generation/thumb.png",
       gallery: [
-        "/projects/fiber-optic-generator/gallery/шаг1-подключение.png",
-        "/projects/fiber-optic-generator/gallery/шаг2-сканирование.png",
-        "/projects/fiber-optic-generator/gallery/шаг3-опрос.png",
-        "/projects/fiber-optic-generator/gallery/шаг4-параметры.png",
-        "/projects/fiber-optic-generator/gallery/шаг5-отчёт.png",
+        "/projects/ai-image-generation/gallery/before-after-restoration.png",
+        "/projects/ai-image-generation/gallery/identity-lock-demo.png",
+        "/projects/ai-image-generation/gallery/style-transfer.png",
+        "/projects/ai-image-generation/gallery/defin-prompt-example.png",
+        "/projects/ai-image-generation/gallery/upscale-8k.png",
+        "/projects/ai-image-generation/gallery/character-consistency.png",
+      ],
+    },
+  },
+  {
+    slug: "poster-calendar-design",
+    title: "Poster & Calendar Design",
+    shortDesc: "Создание плакатов, календарей, печатной продукции — сетка дат программно, фон моделью",
+    description: "Профессиональный дизайн печатной продукции: календари (стеновые, настольные, книжные), плакаты, постеры, афиши. Сетка дат рассчитывается кодом (точные числа, праздники, лунные фазы), фон генерируется ИИ, экспорт в PDF 300 dpi для типографии.",
+    longDescription: `
+      ## Форматы
+      - **Календари**: A3, A2, A1, A0 — стеновые, настольные, книжные, квартальные
+      - **Плакаты**: A4–A0, кастомные размеры, с/б и цветные
+      - **Постеры**: художественные, мотивационные, обучающие
+      - **Афиши**: мероприятия, концерты, конференции
+
+      ## Технологии
+      - **Сетка дат**: Python/JS генерация точной сетки с учетом года, месяца, праздников РФ, лунных фаз
+      - **Фон**: ИИ-генерация (Midjourney, GPT-Image, Stable Diffusion) под тему
+      - **Типографика**: кириллица, OpenType фичи, кернинг, модульная сетка
+      - **Экспорт**: PDF 300 dpi, CMYK, кроп-марки, bleed 3-5 мм
+
+      ## Примеры
+      - Календарь 2025 «Архитектура Москвы» — 12 уникальных фонов ИИ
+      - Плакат мероприятия TechConf — A2, тираж 500 экз.
+      - Постер-серия «История ИИ» — 6 листов A3 для офиса
+    `,
+    tags: ["Print Design", "Calendar Grid", "PDF Export", "300 DPI", "CMYK", "Typography", "AI Background", "Python", "ReportLab"],
+    metrics: [
+      { label: "Форматов", value: "A4–A0" },
+      { label: "DPI", value: "300" },
+      { label: "Цвет", value: "CMYK" },
+      { label: "Тиражи", value: "1–10000" },
+    ],
+    github: "https://github.com/alekshome2025/poster-calendar-generator",
+    demo: null,
+    featured: true,
+    year: 2025,
+    role: "Designer / Developer",
+    team: "Solo",
+    images: {
+      hero: "/projects/poster-calendar/hero.png",
+      thumb: "/projects/poster-calendar/thumb.png",
+      gallery: [
+        "/projects/poster-calendar/gallery/calendar-2025-wall.png",
+        "/projects/poster-calendar/gallery/calendar-desk.png",
+        "/projects/poster-calendar/gallery/poster-techconf.png",
+        "/projects/poster-calendar/gallery/poster-ai-history.png",
+        "/projects/poster-calendar/gallery/pdf-print-ready.png",
+        "/projects/poster-calendar/gallery/grid-generator-code.png",
+      ],
+    },
+  },
+  {
+    slug: "presentation-design",
+    title: "Presentation Design",
+    shortDesc: "Создание презентаций: pitch decks, обучающие материалы, отчёты — структура, визуал, сторителлинг",
+    description: "Профессиональные презентации для бизнеса и обучения: pitch decks для инвесторов, обучающие курсы, отчёты руководству, защита проектов. Структура по методике, визуальный язык, инфографика, анимация, экспорт в PPTX/PDF.",
+    longDescription: `
+      ## Типы презентаций
+      - **Pitch Decks**: 10-15 слайдов, проблема → решение → рынок → тракция → команда → запрос
+      - **Обучающие**: модульная структура, навигация, интерактив, чеклисты
+      - **Отчёты**: KPI, дашборды, тренды, выводы, рекомендации
+      - **Защита проектов**: ТЗ, архитектура, риски, план, бюджет
+
+      ## Методология
+      1. **Структура** — аудитория, цель, ключевое сообщение, сюжетная арка
+      2. **Контент** — тексты, данные, кейсы, цитаты, скриншоты
+      3. **Визуал** — цветовая палитра, типографика, иконочный стиль, фото/ИИ-иллюстрации
+      4. **Слайды** — макеты, иерархия, whitespace, акценты
+      5. **Анимация** — появление, переходы, акценты (не ради красоты, а для внимания)
+      6. **Экспорт** — PPTX (редактируемый), PDF (статичный), HTML (веб-версия)
+
+      ## Инструменты
+      PowerPoint, Figma, Canva, Python (python-pptx для генерации), Marp, Reveal.js
+
+      ## Примеры
+      - Pitch Deck SaaS стартапа — $500k pre-seed
+      - Курс «Prompt Engineering» — 40+ слайдов, интерактив
+      - Годовой отчёт CTO — 25 слайдов, дашборды, метрики
+    `,
+    tags: ["Presentation Design", "Pitch Deck", "PowerPoint", "Figma", "Storytelling", "Infographics", "Animation", "PPTX", "PDF"],
+    metrics: [
+      { label: "Слайдов в проекте", value: "10–60" },
+      { label: "Форматов", value: "PPTX, PDF, HTML" },
+      { label: "Успешных pitch", value: "5+" },
+      { label: "Шаблонов в библиотеке", value: "20+" },
+    ],
+    github: "https://github.com/alekshome2025/presentation-templates",
+    demo: null,
+    featured: true,
+    year: 2025,
+    role: "Presentation Designer",
+    team: "Solo",
+    images: {
+      hero: "/projects/presentation-design/hero.png",
+      thumb: "/projects/presentation-design/thumb.png",
+      gallery: [
+        "/projects/presentation-design/gallery/pitch-deck-saas.png",
+        "/projects/presentation-design/gallery/course-prompt-eng.png",
+        "/projects/presentation-design/gallery/annual-report-cto.png",
+        "/projects/presentation-design/gallery/infographic-slide.png",
+        "/projects/presentation-design/gallery/animation-timing.png",
+        "/projects/presentation-design/gallery/template-library.png",
+      ],
+    },
+  },
+  {
+    slug: "marketplace-cards",
+    title: "Marketplace Product Cards",
+    shortDesc: "Карточки товара для WB, Ozon, Яндекс.Маркет, Amazon, Etsy — главное фото, инфографика, lifestyle",
+    description: "Создание полных комплектов карточек товаров для маркетплейсов: главное фото (пресеты WB/Ozon), инфографика (характеристики, преимущества, размеры), lifestyle-сцены, видео-обложки. Правило «товар неизменен» — только фон и оформление.",
+    longDescription: `
+      ## Пресеты маркетплейсов
+      - **Wildberries**: 1 главное (белый фон), до 30 доп. фото, инфографика 1:1, видео 9:16
+      - **Ozon**: главное 1:1, галерея 3:4, характеристики в картинках, 360° вид
+      - **Яндекс.Маркет**: главное 1:1, до 20 фото, сравнение с конкурентами
+      - **Amazon**: главное на белом (85% кадр), lifestyle, инфографика, A+ контент
+      - **Etsy**: 10 фото, lifestyle, процесс, упаковка, масштаб
+
+      ## Типы слайдов
+      1. **Главное фото** — товар на чистом/контекстном фоне, соответствие требованиям
+      2. **Инфографика** — характеристики, состав, размеры, преимущества, сертификаты
+      3. **Lifestyle** — товар в интерьере/на модели/в процессе использования
+      4. **Сравнение** — «до/после», с конкурентами, вариации
+      5. **Упаковка/комплектация** — что внутри, анбоксинг
+      6. **Социальное доказательство** — отзывы, рейтинги, награды
+
+      ## Рабочий процесс
+      - Анализ ниши и конкурентов (топ-100 по запросу)
+      - Техническое задание по пресетам МП
+      - Фотосъемка / 3D-рендер / ИИ-генерация фона
+      - Дизайн инфографики по брендбуку
+      - Проверка чек-листом must_be/must_not
+      - Экспорт в требуемых форматах и размерах
+
+      ## Примеры
+      - Ножницы для манikyра — WB/Ozon/ЯМ, +40% CTR
+      - Детские носки — комплект 15 SKU, единый стиль
+      - БАДы — инфографика состава, сертификаты, док-во
+    `,
+    tags: ["Marketplace", "Wildberries", "Ozon", "Yandex Market", "Amazon", "Etsy", "Product Photography", "Infographics", "Lifestyle", "A+ Content"],
+    metrics: [
+      { label: "Маркетплейсов", value: "5" },
+      { label: "Слайдов на товар", value: "8–15" },
+      { label: "Рост CTR", value: "25–40%" },
+      { label: "SKU в проекте", value: "до 50" },
+    ],
+    github: "https://github.com/alekshome2025/marketplace-card-templates",
+    demo: null,
+    featured: true,
+    year: 2025,
+    role: "Marketplace Designer",
+    team: "Solo",
+    images: {
+      hero: "/projects/marketplace-cards/hero.png",
+      thumb: "/projects/marketplace-cards/thumb.png",
+      gallery: [
+        "/projects/marketplace-cards/gallery/wb-main-photo.png",
+        "/projects/marketplace-cards/gallery/ozon-infographic.png",
+        "/projects/marketplace-cards/gallery/yamarket-lifestyle.png",
+        "/projects/marketplace-cards/gallery/amazon-a-plus.png",
+        "/projects/marketplace-cards/gallery/etsy-process.png",
+        "/projects/marketplace-cards/gallery/comparison-chart.png",
+      ],
+    },
+  },
+  {
+    slug: "article-research-analysis",
+    title: "Article Research & Analysis",
+    shortDesc: "Разбор статей и тем: сбор источников, синтез, визуализация, экспертный обзор под интерес",
+    description: "Глубокий разбор любой темы: поиск и верификация источников (научные статьи, отчёты, новости, Reddit, HN, G2, App Store), синтез выводов, визуализация данных, создание сводных отчётов/статей/презентаций. Под конкретный интерес: конкурентный анализ, технологические тренды, рынок, пользовательские боли.",
+    longDescription: `
+      ## Этапы работы
+      1. **Формулировка вопроса** — что именно нужно узнать/доказать/понять
+      2. **Поиск источников** — Google Scholar, PubMed, arXiv, Habr, VC, G2, Capterra, Trustpilot, Reddit, HN, App Store/Play отзывы, документация, патенты
+      3. **Верификация** — дата, авторитет, bias, повторяемость, конфликт интересов
+      4. **Синтез** — кластеризация, выявление паттернов, противоречий, пробелов
+      5. **Визуализация** — графики, таблицы, майндмэпы, таймлайны, сравнительные матрицы
+      6. **Доставка** — статья (Markdown/Notion), отчёт (PDF), презентация (PPTX), дашборд (Notion/Airtable)
+
+      ## Специализация
+      - **Конкурентный анализ**: фичи, цены, отзывы, позиционирование, трафик
+      - **Технологические тренды**: LLM, AI agents, RAG, MCP, vector DB, edge computing
+      - **Рыночные отчёты**: TAM/SAM/SOM, ключевые игроки, динамика, драйверы/барьеры
+      - **User Research**: боли из отзывов, Jobs-to-be-Done, feature requests, churn reasons
+      - **Технический аудит**: архитектура, стек, уязвимости, performance, best practices
+
+      ## Инструменты
+      Python (requests, BeautifulSoup, pandas, matplotlib), Notion, Obsidian, Perplexity, Elicit, Connected Papers, Semantic Scholar, SimilarWeb, AppMagic, data.ai
+
+      ## Примеры
+      - «Что ненавидят пользователи в Notion?» — 2000+ отзывов, топ-15 болей, план фич для клона
+      - «Состояние RAG в 2025» — 50+ статей, сравнение 12 фреймворков, рекомендации по стеку
+      - «Аудит конкуента: фичи, UX, цены» — матрица 50 параметров, скриншоты флоу, выводы
+    `,
+    tags: ["Research", "Competitive Analysis", "Market Research", "User Research", "Technical Audit", "Data Synthesis", "Visualization", "Python", "Notion", "OSINT"],
+    metrics: [
+      { label: "Источников за проект", value: "50–500" },
+      { label: "Глубина", value: "4–40 часов" },
+      { label: "Форматов выдачи", value: "5+" },
+      { label: "Тем в портфолио", value: "20+" },
+    ],
+    github: "https://github.com/alekshome2025/research-templates",
+    demo: null,
+    featured: true,
+    year: 2025,
+    role: "Research Analyst",
+    team: "Solo",
+    images: {
+      hero: "/projects/article-research/hero.png",
+      thumb: "/projects/article-research/thumb.png",
+      gallery: [
+        "/projects/article-research/gallery/competitive-matrix.png",
+        "/projects/article-research/gallery/user-pain-analysis.png",
+        "/projects/article-research/gallery/tech-trend-landscape.png",
+        "/projects/article-research/gallery/source-verification.png",
+        "/projects/article-research/gallery/synthesis-mindmap.png",
+        "/projects/article-research/gallery/report-deliverable.png",
       ],
     },
   },
