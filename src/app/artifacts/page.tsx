@@ -105,15 +105,15 @@ const projectArtifacts: ArtifactsByProject[] = [
     project: "BolidKDL Inspector",
     slug: "bolidkdl-inspector",
     screenshots: [
-      "шаг1-подключение",
-      "шаг2-сканирование",
-      "шаг3-опрос",
-      "шаг4-параметры",
-      "шаг5-отчёт",
+      "01-dashboard",
+      "02-scanner",
+      "03-inspection",
+      "04-reports",
+      "05-settings",
     ],
     documents: [],
     presentations: [],
-    source: "/projects/fiber-optic-generator",
+    source: "/projects/bolidkdl-inspector",
     category: "screenshots",
   },
   {
@@ -134,7 +134,7 @@ const projectArtifacts: ArtifactsByProject[] = [
   },
   {
     project: "Poster & Calendar Design",
-    slug: "poster-calendar-design",
+    slug: "poster-calendar",
     screenshots: [
       "calendar-2025-wall",
       "calendar-desk",
@@ -143,12 +143,9 @@ const projectArtifacts: ArtifactsByProject[] = [
       "pdf-print-ready",
       "grid-generator-code",
     ],
-    documents: [
-      "print",
-      "print-final",
-    ],
+    documents: [],
     presentations: [],
-    source: "/projects/poster-calendar-design",
+    source: "/projects/poster-calendar",
     category: "documents",
   },
   {
